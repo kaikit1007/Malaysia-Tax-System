@@ -2,9 +2,8 @@ import csv
 import os
 import pandas as pd
 
-
+#Saves the User ID, IC Number, and Password to the CSV file with headers.
 def save_new_user(user_id, ic_number, password):
-    """Saves the User ID, IC Number, and Password to the CSV file with headers."""
     file_exists = os.path.isfile("database.csv")
 
     with open("database.csv", "a", newline='') as file:
@@ -15,9 +14,8 @@ def save_new_user(user_id, ic_number, password):
 
         writer.writerow([user_id, ic_number, password])
 
-
+#Check the user id and last 4 digit of ic
 def verify_user(user_id, last_4_ic):
-    """Checks if the User ID and last 4 digits of IC match the database records."""
     try:
         with open("database.csv", "r") as file:
             reader = csv.reader(file)
@@ -32,15 +30,14 @@ def verify_user(user_id, last_4_ic):
                     saved_pass = row[2]
 
                     if user_id.strip() == saved_username.strip() and last_4_ic.strip() == saved_pass.strip():
-                        return saved_ic  # Returns full IC so we can look up records behind the scenes
+                        return saved_ic
         return False
     except FileNotFoundError:
         return False
 
 
-
+#calculate the tax and limit the miximum
 def calculate_total_relief(spouse, children, medical, lifestyle, education, parental):
-    """Calculates total tax relief and enforces legal maximum caps."""
     total_relief = 9000.00
 
     total_relief += min(spouse, 4000.00)
@@ -54,9 +51,8 @@ def calculate_total_relief(spouse, children, medical, lifestyle, education, pare
 
     return total_relief
 
-
+#calculate the tax payable
 def calculate_tax(income, tax_relief):
-    """Calculates tax payable based on standard Malaysian Tax Brackets."""
     chargeable_income = income - tax_relief
 
     if chargeable_income <= 0:
@@ -78,9 +74,8 @@ def calculate_tax(income, tax_relief):
         tax = 4000 + ((chargeable_income - 70000) * 0.19)
 
     return tax
-
+#save data to csv
 def save_to_csv(data, filename="tax_records.csv"):
-    """Saves the calculated tax data to a private CSV using Pandas."""
     string_data = {k: str(v) for k, v in data.items()}
     df = pd.DataFrame([string_data])
 
@@ -89,9 +84,8 @@ def save_to_csv(data, filename="tax_records.csv"):
     else:
         df.to_csv(filename, mode='a', header=False, index=False)
 
-
+#read data from csv
 def read_from_csv(filename="tax_records.csv"):
-    """Reads the private CSV file and forces Pandas to keep data as text strings."""
     if not os.path.isfile(filename):
         return None
     return pd.read_csv(filename, dtype=str)
