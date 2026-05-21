@@ -2,7 +2,6 @@ import csv
 import os
 import pandas as pd
 
-# --- PHASE 1: REGISTRATION & LOGIN ---
 
 def save_new_user(user_id, ic_number, password):
     """Saves the User ID, IC Number, and Password to the CSV file with headers."""
@@ -39,7 +38,6 @@ def verify_user(user_id, last_4_ic):
         return False
 
 
-# --- PHASE 2: TAX CALCULATION ---
 
 def calculate_total_relief(spouse, children, medical, lifestyle, education, parental):
     """Calculates total tax relief and enforces legal maximum caps."""
@@ -80,9 +78,6 @@ def calculate_tax(income, tax_relief):
         tax = 4000 + ((chargeable_income - 70000) * 0.19)
 
     return tax
-
-
-# --- PHASE 3: PANDAS CSV OPERATIONS ---
 
 def save_to_csv(data, filename="tax_records.csv"):
     """Saves the calculated tax data to a private CSV using Pandas."""
